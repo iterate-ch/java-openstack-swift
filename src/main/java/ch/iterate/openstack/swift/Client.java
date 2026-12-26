@@ -1502,7 +1502,8 @@ public class Client {
     public Response getObject(Region region, String container, String object, long offset, long length) throws IOException {
         HttpGet method = new HttpGet(region.getStorageUrl(container, object));
         if(length > 0) {
-            method.setHeader(HttpHeaders.RANGE, String.format("bytes=%d-%d", offset, offset + length));
+            // Last byte position is inclusive
+            method.setHeader(HttpHeaders.RANGE, String.format("bytes=%d-%d", offset, offset + length - 1));
         }
         else {
             method.setHeader(HttpHeaders.RANGE, String.format("bytes=%d-", offset));
